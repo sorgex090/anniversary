@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Люблю тебя❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    *{
+  font-family: "Comic Relief", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  user-select: none;
+    }
+    html{
+        background-color: rgb(123, 0, 76);
+        color: white;overflow: hidden;
+    }
+body{
+    margin: 0;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+flex-direction: column;
+}
+#btn{
+    width: 250px;
+    height: 80px;
+    border: solid rgb(86, 2, 58) 8px;
+    font-size: 2rem;
+    transition: all .4s;
+    border-radius: 8px;
+    animation: puls 3s infinite ;
+}
+@keyframes puls {
+0%{
+font-size: 2rem ;
+}
+50%{
+font-size: 2.5rem ;
+}
+100%{
+font-size: 2rem ;
+}}
+.heart {
+            position: absolute;
+            pointer-events: none;
+            font-size: 16px;
+            color: #ff6b6b;
+            animation: float 2s ease-out forwards;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#magicBtn {
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.message {
+  position: absolute;
+  padding: 8px 15px;
+  animation: flyAndFade 2s forwards;
+  color:white;
+  font-size: 30px;
+  white-space: nowrap;
+}
+
+@keyframes flyAndFade {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.8);
+  }
+}
+.message-physics {
+  position: absolute;
+  color: white;
+  font-size: 3rem;
+  animation: physicsFly 2s cubic-bezier(0.3, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes physicsFly {
+  100% {
+    transform: 
+      translate(var(--tx), var(--ty)) 
+      rotate(var(--rot));
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+@media (width <= 400px){
+    .message-physics{
+        font-size: 2rem;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</style>
+<body>
+    
+    <h1>Ты самая...</h1>
+    <button id="btn">❤️</button>
+
+<script>
+
+document.getElementById('btn').addEventListener('click', function(e) {
+  const btnRect = e.target.getBoundingClientRect();
+  const message = document.createElement('div');
+  message.className = 'message-physics';
+  message.textContent = [
+  "красивая",
+  "добрая",
+  "нежная",
+  "заботливая",
+  "милая",
+  "умная",
+  "стильная",
+  "обаятельная",
+  "талантливая",
+  "вдохновляющая",
+  "солнечная",
+  "душевная",
+  "очаровательная",
+  "лучшая",
+  "неповторимая",
+  "желанная",
+  "яркая",
+  "любимая",
+  "искренняя",
+  "восхитительная",
+  "грациозная",
+  "волшебная",
+  "романтичная",
+  "загадочная",
+  "надежная",
+  "понимающая",
+  "терпеливая",
+  "неотразимая",
+  "женственная",
+  "смелая",
+  "ласковая",
+  "фантастическая",
+  "преданная",
+  "чуткая",
+  "гармоничная",
+  "изысканная",
+  "мечтательная",
+  "энергичная",
+  "позитивная",
+  "креативная",
+  "благородная",
+  "искрометная",
+  "уютная",
+  "чарующая",
+  "драгоценная",
+  "сказочная",
+  "блистательная",
+  "совершенная",
+  "уникальная",
+  "счастливая"
+]
+[Math.floor(Math.random()*50)];
+  
+  const angle = Math.random() * 100 + 40;
+  const distance = 100 + Math.random() * 100;
+  const radians = angle * Math.PI / 180;
+  
+  const tx = Math.cos(radians) * distance;
+  const ty = -Math.sin(radians) * distance * 1.5; // Увеличиваем Y для "антигравитации"
+  const rotation = (Math.random() - 0.5) * 160;
+  
+//   message.style.left = `${btnRect.left + btnRect.width/2}px`;
+  message.style.top = `${btnRect.top}px`;
+  message.style.setProperty('--tx', `${tx}px`);
+  message.style.setProperty('--ty', `${-ty}px`);
+  message.style.setProperty('--rot', `${rotation}deg`);
+  
+  document.body.appendChild(message);
+  
+  setTimeout(() => message.remove(), 4000);
+});
+
+
+
+    let colors = [
+    "#FFC0CB", "#FFB6C1", "#FF69B4", "#FF1493", "#DB7093",
+            "#FF82AB", "#FF6EB4", "#EE799F", "#E75480", "#D16587",
+            "#F660AB", "#E45E9D", "#FC6C85", "#F52887", "#E4287C",
+            "#F535AA", "#FF00FF", "#FD349C", "#FF0080", "#E3256B",
+            "#FF69B4", "#FF1493", "#C71585", "#DA70D6", "#D8BFD8",
+            "#DDA0DD", "#EE82EE", "#FF00FF", "#FF77FF", "#FF33CC",
+            "#FF66CC", "#FF99CC", "#FFCCCC", "#FFB6C1", "#FFC0CB",
+            "#FFD1DC", "#FFDFDD", "#FFE4E1", "#FFE6EE", "#FFF0F5",
+            "#FFF5EE", "#FFFAFA", "#F8F8FF", "#FDEEF4", "#F9B7FF",
+            "#E6A9EC", "#E0B0FF", "#C38EC7", "#C6AEC7", "#D2B9D3",
+            "#D8C3D5", "#E9CFEC", "#F2D4F7", "#F9B7FF", "#F2A2E8",
+            "#EBB0D7", "#E6A9EC", "#E0B0FF", "#D16587", "#C25A7C",
+            "#B93B8F", "#AD5C7F", "#A74F6F", "#9E2D6C", "#8B008B",
+            "#9932CC", "#9400D3", "#8A2BE2", "#9370DB", "#8D38C9",
+            "#7F38EC", "#842DCE", "#8B008B", "#9F00FF", "#AB82FF",
+            "#B09FCA", "#B4B4DC", "#B9ACD2", "#C2A5D9", "#C9A0DC"
+]
+
+document.getElementById("btn").addEventListener("click", () =>{
+    const randomIndex = Math.floor(Math.random() * colors.length);
+    document.getElementById("btn").style.backgroundColor = colors[randomIndex];
+    let randomIndex1 = Math.floor(Math.random() * colors.length);
+    document.getElementById("btn").style.borderColor = colors[randomIndex1];
+    let randomIndex2 = Math.floor(Math.random() * colors.length);
+    let hearts = document.getElementsByClassName("heart");
+
+    for (let i = 0; i < hearts.length; i++) {
+        hearts[i].style.color = colors[randomIndex2];
+}
+})
+
+  const button = document.getElementById('btn');
+        
+        button.addEventListener('click', function(e) {
+            const rect = button.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 10; i++) {
+                createHeart(centerX, centerY);
+            }
+        });
+        
+        function createHeart(x, y) {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤';
+            heart.classList.add('heart');
+            
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 50 + Math.random() * 100;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            
+            heart.style.setProperty('--tx', `${tx}px`);
+            heart.style.setProperty('--ty', `${-ty}px`);
+            
+            const delay = Math.random() * 0.5;
+            heart.style.animationDelay = `${delay}s`;
+            
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+</script>
+</body>
+</html>
